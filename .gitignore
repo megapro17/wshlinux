@@ -7,3 +7,5 @@ vm/*
 *.ppm
 *.log
 *.sock
+
+dist/wshlinux_single_py.js
