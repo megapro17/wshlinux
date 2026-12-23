@@ -1,0 +1,16 @@
+WSHLinux — Linux/MIPS emulator in WSH JScript
+
+Portions of the CPU/FPU/device emulation and the Linux/MIPS kernel/rootfs are
+derived from projects by Dmitry Grinberg (https://dmitry.gr):
+  - LinuxCard (c) 2021 Dmitry Grinberg
+  - Linux/4004 (c) 2024 Dmitry Grinberg
+  - kernel based on Linux 4.4.292 (GPLv2) with LinuxCard patches
+
+Dmitry Grinberg's license:
+  "Free to use for all non-commercial use. Commercial use: contact@dmitry.gr
+   All use must credit me in source and binary form.
+   (c) 2024 Dmitry Grinberg"
+
+The bundled Debian mipsel busybox / glibc / Python packages retain their own
+licenses (GPL, LGPL, etc.). This repository is intended for non-commercial,
+educational and hobby use. Keep the attribution above in source and binary form.
