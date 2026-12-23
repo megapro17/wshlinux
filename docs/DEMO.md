@@ -49,3 +49,22 @@ date; uptime
 ```sh
 python3 -c "print(2**100); import math; print(math.pi)"
 ```
+
+## Распаковать реальный архив
+В образе есть `/demo.zip` (deflate, создан обычным zip). Root по умолчанию `ro`,
+но диск можно перемонтировать в `rw` (в XP это RAM-диск, в Node — файл образа):
+```sh
+mount -o remount,rw /
+unzip -o /demo.zip -d /tmp
+ls -l /tmp/demo
+cat /tmp/demo/hello.txt
+```
+Также доступны `tar`, `gzip`, `gunzip`, `bzip2`, `xz`, `unxz`, `unlzma`,
+`base64`, `md5sum`, `sha256sum`.
+
+Свой архив можно положить в `rootfs/` и пересобрать `images/rootfs.img` /
+`rootfs.b64` / `dist/wshlinux_single.js`, либо в QEMU malta положить в
+`rootfs_py/` и пересобрать `vm/initrd_py.cpio.gz`. Для проверки на хосте без VM:
+```sh
+QEMU_LD_PREFIX=$PWD/rootfs_py qemu-mipsel -L rootfs_py rootfs_py/bin/busybox unzip -o file.zip -d /tmp/out
+```
