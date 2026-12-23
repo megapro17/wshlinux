@@ -1,10 +1,9 @@
 # Large / third-party / local-only assets (not needed for the main WSH build)
 vendor/
 rootfs_py/
-vm/
-images/rootfs_py.img
-qemu_py.sh
-run_py.sh
+vm/*
+!vm/vmlinuz-6.1.0-47-4kc-malta
+!vm/initrd_py.cpio.gz
 *.ppm
 *.log
 *.sock

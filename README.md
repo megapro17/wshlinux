@@ -95,10 +95,15 @@ node tools/build.js --single        # dist/wshlinux_single.js (emulator+kernel+r
 - **Input**: WSH is line-based (type line + Enter); Node TTY is
   character-by-character raw mode (Ctrl+] quits). Wine's cscript lacks StdIn,
   so interactive input under Wine doesn't work (use `--input`/`--steps`).
-- **No network** in this kernel (`CONFIG_NET` not set) and no Python in the
-  busybox image. A separate ~81 MiB Debian-mipsel rootfs with CPython 3.11
-  works under Node (`qemu`/local experiments, not included in this repo due
-  size); see history/docs. Under QEMU malta it boots in ~3.5 s.
+- **No network** in this kernel (`CONFIG_NET` not set). The busybox image has no Python.
+- Python 3.11 (Debian-mipsel) is in `images/rootfs_py.img` (~80 MiB):
+  - `./run_py.sh` — boots it in the Node emulator (`--mem 128`), slow but works:
+    `python3 -c "print(123)"`, math, lists, pyc stdlib.
+  - `./qemu_py.sh` — boots the same rootfs in QEMU `malta` via included
+    `vm/vmlinuz-6.1.0-47-4kc-malta` + `vm/initrd_py.cpio.gz` (~3.5 s, much
+    faster; `Ctrl+A x` to exit).
+  - `qemu-mipsel -L rootfs_py ...` or `-L rootfs_py` is the fastest way for
+    single binaries, but the extracted `rootfs_py/` directory is not in git.
 - Root is mounted `ro`; writing to `/` fails by design.
 - Windows XP: full boot ~2.5 min; Win98/ME have old JScript and slower
   base64 decode (use `.b64` fallback; untested on real hardware yet).
